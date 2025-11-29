@@ -274,6 +274,63 @@ app.post('/api/segmentations/:id/regions', async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 });
+app.get('/api/segmentations/:id/complete', async (req, res) => {
+    try {
+        const segmentation = await db.get(
+            'SELECT * FROM segmentations WHERE id = ?',
+            [req.params.id]
+        );
+        
+        if (!segmentation) {
+            return res.status(404).json({ error: 'Segmentation not found' });
+        }
+        
+        const regions = await db.query(
+            'SELECT * FROM brain_regions WHERE segmentation_id = ? ORDER BY region_volume_cm3 DESC',
+            [req.params.id]
+        );
+        
+        res.json({
+            ...segmentation,
+            regions
+        });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+app.get('/api/scans/:id/complete', async (req, res) => {
+    try {
+        const scan = await db.get(
+            'SELECT * FROM brain_scans WHERE id = ?',
+            [req.params.id]
+        );
+        
+        if (!scan) {
+            return res.status(404).json({ error: 'Scan not found' });
+        }
+        
+        const segmentations = await db.query(
+            'SELECT * FROM segmentations WHERE scan_id = ? ORDER BY created_at DESC',
+            [req.params.id]
+        );
+     
+        for (let seg of segmentations) {
+            const regions = await db.query(
+                'SELECT * FROM brain_regions WHERE segmentation_id = ? ORDER BY region_volume_cm3 DESC',
+                [seg.id]
+            );
+            seg.regions = regions;
+        }
+        
+        res.json({
+            ...scan,
+            segmentations
+        });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
 
 app.get('/api/patients/:id/similar', async (req, res) => {
     try {

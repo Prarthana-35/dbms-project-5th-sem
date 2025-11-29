@@ -10,7 +10,7 @@ import type {
   DatabaseStats,
 } from '../types';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = (import.meta.env as { VITE_API_URL?: string }).VITE_API_URL || 'http://localhost:5000/api';
 const api = axios.create({
   baseURL: API_BASE_URL,
   headers: {
@@ -74,6 +74,11 @@ export const scanAPI = {
     return response.data;
   },
 
+  getComplete: async (scanId: number) => {
+    const response = await api.get<BrainScan & { segmentations: Segmentation[] }>(`/scans/${scanId}/complete`);
+    return response.data;
+  },
+
   upload: async (patientId: string, formData: FormData) => {
     const response = await api.post(`/patients/${patientId}/scans`, formData, {
       headers: {
@@ -97,6 +102,11 @@ export const segmentationAPI = {
 
   getRegions: async (segmentationId: number) => {
     const response = await api.get<BrainRegion[]>(`/segmentations/${segmentationId}/regions`);
+    return response.data;
+  },
+
+  getComplete: async (segmentationId: number) => {
+    const response = await api.get<Segmentation & { regions: BrainRegion[] }>(`/segmentations/${segmentationId}/complete`);
     return response.data;
   },
 
