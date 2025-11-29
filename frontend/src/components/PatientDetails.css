@@ -1,0 +1,295 @@
+.patient-details {
+  padding: 20px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.patient-header-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.patient-header-section h2 {
+  margin: 0;
+  color: #667eea;
+  font-size: 2em;
+}
+
+.patient-id-badge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.info-card {
+  background: #1a1a1a;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: light) {
+  .info-card {
+    background: white;
+  }
+}
+
+.info-card h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #667eea;
+  font-size: 1.3em;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #333;
+}
+
+@media (prefers-color-scheme: light) {
+  .info-item {
+    border-bottom-color: #eee;
+  }
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item .label {
+  font-weight: 600;
+  color: #888;
+}
+
+.info-item .value {
+  font-weight: 500;
+}
+
+.info-item .value.diagnosis {
+  color: #f5576c;
+  font-weight: bold;
+}
+
+.info-item .value.grade {
+  background: #764ba2;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.scans-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.scan-item {
+  padding: 15px;
+  background: #242424;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+@media (prefers-color-scheme: light) {
+  .scan-item {
+    background: #f9f9f9;
+  }
+}
+
+.scan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.quality-badge {
+  background: #4caf50;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.scan-date, .scan-modality, .scan-notes {
+  margin: 5px 0;
+  font-size: 0.95em;
+  color: #aaa;
+}
+
+.segmentations {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #333;
+}
+
+@media (prefers-color-scheme: light) {
+  .segmentations {
+    border-top-color: #ddd;
+  }
+}
+
+.segmentation-info {
+  margin-top: 10px;
+  padding: 10px;
+  background: #1a1a1a;
+  border-radius: 6px;
+}
+
+@media (prefers-color-scheme: light) {
+  .segmentation-info {
+    background: white;
+  }
+}
+
+.segmentation-info p {
+  margin: 5px 0;
+  font-size: 0.9em;
+}
+
+.regions {
+  margin-top: 10px;
+}
+
+.region-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 0.9em;
+}
+
+.tumor-badge {
+  background: #ff4444;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  margin-left: auto;
+}
+
+.similar-patients-section {
+  margin-top: 40px;
+  padding: 30px;
+  background: #1a1a1a;
+  border-radius: 12px;
+}
+
+@media (prefers-color-scheme: light) {
+  .similar-patients-section {
+    background: #f5f5f5;
+  }
+}
+
+.similar-patients-section h3 {
+  margin-top: 0;
+  color: #667eea;
+  font-size: 1.5em;
+  margin-bottom: 20px;
+}
+
+.similar-patients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.similar-patient-card {
+  background: #242424;
+  padding: 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s;
+  position: relative;
+  border: 2px solid transparent;
+}
+
+.similar-patient-card:hover {
+  border-color: #667eea;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+}
+
+@media (prefers-color-scheme: light) {
+  .similar-patient-card {
+    background: white;
+  }
+}
+
+.similarity-score {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.similar-patient-card h4 {
+  margin: 0 0 10px 0;
+  color: #667eea;
+  font-size: 1.2em;
+}
+
+.similar-info {
+  margin: 5px 0;
+  color: #888;
+  font-size: 0.9em;
+}
+
+.similar-diagnosis {
+  margin: 10px 0;
+  font-weight: 500;
+  color: #f5576c;
+}
+
+.similarity-details {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #333;
+  font-size: 0.85em;
+  color: #aaa;
+}
+
+@media (prefers-color-scheme: light) {
+  .similarity-details {
+    border-top-color: #ddd;
+  }
+}

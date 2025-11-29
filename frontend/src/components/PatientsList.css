@@ -1,0 +1,129 @@
+.patients-list {
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.header h2 {
+  color: #667eea;
+  margin: 0;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+}
+
+.filters select {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: white;
+  cursor: pointer;
+  font-size: 0.95em;
+}
+
+@media (prefers-color-scheme: light) {
+  .filters select {
+    background: white;
+    color: black;
+    border-color: #ddd;
+  }
+}
+
+.patients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.patient-card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 20px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.patient-card:hover {
+  border-color: #667eea;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+@media (prefers-color-scheme: light) {
+  .patient-card {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.patient-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 15px;
+}
+
+.patient-header h3 {
+  margin: 0;
+  color: #667eea;
+  font-size: 1.3em;
+}
+
+.patient-id {
+  background: #667eea;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.patient-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.patient-info p {
+  margin: 0;
+  font-size: 0.95em;
+}
+
+.patient-info strong {
+  color: #888;
+  margin-right: 5px;
+}
+
+.patient-footer {
+  padding-top: 15px;
+  border-top: 1px solid #333;
+  font-size: 0.9em;
+  color: #888;
+}
+
+@media (prefers-color-scheme: light) {
+  .patient-footer {
+    border-top-color: #eee;
+  }
+}
+
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 1.1em;
+  color: #888;
+}
